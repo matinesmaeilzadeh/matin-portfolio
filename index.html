@@ -17,7 +17,7 @@
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
           colors: { night: '#040b1d', gold: '#e5a41c', snow: '#eef0fa', mist: '#a9b4cc', body: '#c9d0e0' },
           screens: {
-            /* لپتاپ و تبلت: صفحه بدون اسکرول */
+
             fit:  { raw: '(min-width: 768px) and (min-height: 540px)' },
             wide: { raw: '(min-width: 768px) and (min-height: 540px) and (orientation: landscape)' },
           },
@@ -39,7 +39,6 @@
   </script>
 
   <style>
-    /* همه اندازه‌ها rem هستند، پس با تغییر این عدد کل صفحه متناسب با نمایشگر کوچک و بزرگ می‌شود */
     @media (min-width: 768px) and (min-height: 540px) {
       html { font-size: min(1.85vh, 1.55vw, 24px); }
     }
@@ -61,7 +60,6 @@
 
 <body class="bg-night font-sans text-snow antialiased overflow-x-hidden fit:overflow-hidden">
 
-  <!-- نور ملایم پس‌زمینه -->
   <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
     <div class="absolute -right-[10vw] top-[5vh] h-[55vmax] w-[55vmax] animate-drift rounded-full bg-[radial-gradient(circle,rgba(56,100,220,.14),transparent_65%)]"></div>
     <div class="absolute -bottom-[25vmax] -left-[15vmax] h-[50vmax] w-[50vmax] animate-drift rounded-full bg-[radial-gradient(circle,rgba(229,164,28,.08),transparent_65%)] [animation-delay:-9s]"></div>
@@ -100,9 +98,8 @@
 
       <section class="mt-7 animate-rise [animation-delay:480ms] fit:mt-6">
         <h2 class="text-lg font-semibold fit:text-[1.5rem]">Find me on</h2>
-        <!-- آدرس لینک‌ها را با آدرس خودتان عوض کنید -->
+      
         <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-sm text-body fit:gap-x-[3.2rem] fit:text-[1.1rem]">
-          <li><a class="social" href="https://x.com/matin4071" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/x.svg" alt="" class="invert">Twitter</a></li>
           <li><a class="social" href="https://github.com/matinesmaeilzadeh" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/github/github-original.svg" alt="" class="brightness-0 invert">GitHub</a></li>
           <li><a class="social" href="https://www.linkedin.com/in/matin-esmaeilzadeh-5639043b1" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/linkedin/linkedin-plain.svg" alt="" class="brightness-0 invert">LinkedIn</a></li>
           <li><a class="social" href="mailto:mmatinesmaeilzadeh2006@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 7l9 7 9-7"/></svg>Email</a></li>
@@ -131,7 +128,6 @@
   </style>
 
   <script>
-    // نگه داشتن توضیح داخل صفحه
     document.querySelectorAll('#skills .skill').forEach((chip) => {
       const tip = chip.querySelector('.tip');
       const place = () => {
