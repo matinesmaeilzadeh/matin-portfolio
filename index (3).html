@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matin Esmaeilzadeh | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { night: '#040b1d', gold: '#e5a41c', snow: '#eef0fa', mist: '#a9b4cc', body: '#c9d0e0' },
+          screens: {
+            /* لپتاپ و تبلت: صفحه بدون اسکرول */
+            fit:  { raw: '(min-width: 768px) and (min-height: 540px)' },
+            wide: { raw: '(min-width: 768px) and (min-height: 540px) and (orientation: landscape)' },
+          },
+          keyframes: {
+            rise:  { from: { opacity: 0, transform: 'translateY(1.25rem)' }, to: { opacity: 1, transform: 'none' } },
+            pop:   { from: { opacity: 0, transform: 'scale(.7)' }, to: { opacity: 1, transform: 'none' } },
+            shine: { '0%, 60%': { backgroundPosition: '100% 0' }, '100%': { backgroundPosition: '-100% 0' } },
+            drift: { '0%, 100%': { transform: 'translate(0, 0)' }, '50%': { transform: 'translate(-8vw, 6vh)' } },
+          },
+          animation: {
+            rise:  'rise .8s cubic-bezier(.2,.7,.2,1) both',
+            pop:   'pop .5s cubic-bezier(.3,1.5,.5,1) both',
+            shine: 'shine 5s ease-in-out infinite',
+            drift: 'drift 18s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* همه اندازه‌ها rem هستند، پس با تغییر این عدد کل صفحه متناسب با نمایشگر کوچک و بزرگ می‌شود */
+    @media (min-width: 768px) and (min-height: 540px) {
+      html { font-size: min(1.85vh, 1.55vw, 24px); }
+    }
+    @media (min-width: 768px) and (min-height: 540px) and (orientation: portrait) {
+      html { font-size: min(1.6vh, 2.2vw); }
+    }
+    .name-shine {
+      background-image: linear-gradient(110deg, #e5a41c 40%, #ffe3a0 50%, #e5a41c 60%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-night font-sans text-snow antialiased overflow-x-hidden fit:overflow-hidden">
+
+  <!-- نور ملایم پس‌زمینه -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div class="absolute -right-[10vw] top-[5vh] h-[55vmax] w-[55vmax] animate-drift rounded-full bg-[radial-gradient(circle,rgba(56,100,220,.14),transparent_65%)]"></div>
+    <div class="absolute -bottom-[25vmax] -left-[15vmax] h-[50vmax] w-[50vmax] animate-drift rounded-full bg-[radial-gradient(circle,rgba(229,164,28,.08),transparent_65%)] [animation-delay:-9s]"></div>
+  </div>
+
+  <main class="relative flex min-h-screen flex-col justify-center px-6 py-10 fit:h-[100dvh] fit:min-h-0 fit:px-[7.5vw] fit:py-0">
+    <div class="mx-auto w-full max-w-xl fit:max-w-[40rem] wide:mx-0 wide:max-w-[56rem]">
+
+      <h1 class="animate-rise text-[2.1rem] font-bold leading-[1.15] tracking-tight min-[420px]:text-[2.6rem] fit:text-[4rem]">
+        Hello, I’m<br>
+        <span class="name-shine animate-shine">Matin</span> Esmaeilzadeh.
+      </h1>
+
+      <p class="mt-4 animate-rise text-lg text-mist [animation-delay:120ms] fit:mt-5 fit:text-[1.75rem]">
+        Mechanical Engineering Student | Software Developer
+      </p>
+
+      <p class="mt-5 max-w-[50rem] animate-rise text-[.95rem] leading-relaxed text-body [animation-delay:240ms] fit:text-[1.22rem]">
+        I am a Mechanical Engineering student passionate about building modern web experiences and intelligent solutions. My interests span front-end development, Python programming, and artificial intelligence, with a focus on data analysis and machine learning. I enjoy exploring new technologies, solving complex technical challenges, and turning ideas into practical projects. I’m continuously expanding my skills and striving to bridge the gap between software development and artificial intelligence.
+      </p>
+
+      <section class="relative z-10 mt-7 animate-rise [animation-delay:360ms] fit:mt-6">
+        <h2 class="text-lg font-semibold fit:text-[1.5rem]">Skills</h2>
+        <ul id="skills" class="mt-3 flex flex-wrap gap-2.5 text-sm fit:gap-x-[1.1rem] fit:gap-y-[.9rem] fit:text-[1.1rem]">
+          <li class="skill" tabindex="0" aria-describedby="tip0">HTML<span id="tip0" role="tooltip" class="tip">Building clean, semantic and accessible page structures.</span></li>
+          <li class="skill" tabindex="0" aria-describedby="tip1">CSS<span id="tip1" role="tooltip" class="tip">Styling responsive layouts, transitions and animations.</span></li>
+          <li class="skill" tabindex="0" aria-describedby="tip2">Tailwindcss<span id="tip2" role="tooltip" class="tip">Designing interfaces quickly with utility-first classes.</span></li>
+          <li class="skill" tabindex="0" aria-describedby="tip3">JavaScript<span id="tip3" role="tooltip" class="tip">Adding interactivity and dynamic behavior to web pages.</span></li>
+          <li class="skill" tabindex="0" aria-describedby="tip5">MySQL<span id="tip5" role="tooltip" class="tip">Designing relational databases and writing queries.</span></li>
+          <li class="skill" tabindex="0" aria-describedby="tip6">Python<span id="tip6" role="tooltip" class="tip">Writing scripts, tools and data-driven programs.</span></li>
+          <li class="skill" tabindex="0" aria-describedby="tip7">Data Analysis<span id="tip7" role="tooltip" class="tip">Cleaning and exploring data to find useful insights.</span></li>
+          <li class="skill" tabindex="0" aria-describedby="tip8">Data Visualization<span id="tip8" role="tooltip" class="tip">Turning data into clear charts and visual stories.</span></li>
+          <li class="skill" tabindex="0" aria-describedby="tip9">Machine Learning<span id="tip9" role="tooltip" class="tip">Training models that learn patterns and make predictions.</span></li>
+        </ul>
+      </section>
+
+      <section class="mt-7 animate-rise [animation-delay:480ms] fit:mt-6">
+        <h2 class="text-lg font-semibold fit:text-[1.5rem]">Find me on</h2>
+        <!-- آدرس لینک‌ها را با آدرس خودتان عوض کنید -->
+        <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-sm text-body fit:gap-x-[3.2rem] fit:text-[1.1rem]">
+          <li><a class="social" href="https://x.com/your-username" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/x.svg" alt="" class="invert">Twitter</a></li>
+          <li><a class="social" href="https://github.com/your-username" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/github/github-original.svg" alt="" class="brightness-0 invert">GitHub</a></li>
+          <li><a class="social" href="https://linkedin.com/in/your-username" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/linkedin/linkedin-plain.svg" alt="" class="brightness-0 invert">LinkedIn</a></li>
+          <li><a class="social" href="mailto:you@example.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 7l9 7 9-7"/></svg>Email</a></li>
+        </ul>
+      </section>
+
+      <div class="mt-8 animate-rise [animation-delay:600ms] fit:mt-7">
+        <a href="#projects" class="group relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-full border border-snow/70 px-12 py-3 font-semibold transition-colors duration-300 hover:border-snow hover:text-night focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold fit:inline-flex fit:w-auto fit:px-[3rem] fit:py-[.8rem] fit:text-[1.15rem]">
+          <span aria-hidden="true" class="absolute inset-0 origin-left scale-x-0 bg-snow transition-transform duration-300 group-hover:scale-x-100"></span>
+          <span class="relative">Projects</span>
+          <svg class="relative h-[1.2em] w-[1.2em] transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <style type="text/tailwindcss">
+    @layer components {
+      .skill { @apply relative cursor-default rounded-md border-b-[3px] border-transparent bg-white/[.09] px-4 py-1.5 text-snow transition duration-200 hover:z-20 hover:-translate-y-0.5 hover:border-gold hover:bg-white/[.14] focus:z-20 focus:-translate-y-0.5 focus:border-gold focus:bg-white/[.14] focus:outline-none fit:px-[1.5rem] fit:py-[.45rem]; }
+      .tip { @apply pointer-events-none invisible absolute bottom-[calc(100%+.8rem)] left-1/2 w-60 -translate-x-1/2 translate-y-2 rounded-xl border border-white/15 bg-[#141f3a] p-4 text-left text-sm leading-relaxed text-snow opacity-0 shadow-xl transition-all duration-200 fit:w-[17rem] fit:p-[1rem] fit:text-[1.05rem]; margin-left: var(--shift, 0px); }
+      .tip::after { content: ''; @apply absolute left-1/2 top-full border-8 border-transparent border-t-[#2b344c]; transform: translateX(calc(-50% - var(--shift, 0px))); }
+      .skill:hover > .tip, .skill:focus > .tip { @apply visible translate-y-0 opacity-100; }
+      .social { @apply flex items-center gap-2 rounded transition duration-200 hover:-translate-y-1 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold fit:gap-[1.1rem]; }
+      .social > img, .social > svg { @apply h-5 w-5 fit:h-[1.7rem] fit:w-[1.7rem]; }
+    }
+  </style>
+
+  <script>
+    // نگه داشتن توضیح داخل صفحه
+    document.querySelectorAll('#skills .skill').forEach((chip) => {
+      const tip = chip.querySelector('.tip');
+      const place = () => {
+        const c = chip.getBoundingClientRect();
+        const left = c.left + c.width / 2 - tip.offsetWidth / 2;
+        const safe = Math.max(8, Math.min(left, document.documentElement.clientWidth - tip.offsetWidth - 8));
+        tip.style.setProperty('--shift', `${safe - left}px`);
+      };
+      chip.addEventListener('pointerenter', place);
+      chip.addEventListener('focus', place);
+    });
+  </script>
+</body>
+</html>
