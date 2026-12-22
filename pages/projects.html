@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Matin Esmaeilzadeh</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], serif: ['"Cormorant Garamond"', 'Georgia', 'serif'] },
+          colors: { night: '#040b1d', gold: '#e5a41c', snow: '#eef0fa', mist: '#a9b4cc', body: '#c9d0e0' },
+          keyframes: {
+            rise: { from: { opacity: 0, transform: 'translateY(1.25rem)' }, to: { opacity: 1, transform: 'none' } },
+            fade: { from: { opacity: 0 }, to: { opacity: 1 } },
+          },
+          animation: {
+            rise: 'rise .8s cubic-bezier(.2,.7,.2,1) both',
+            fade: 'fade .25s ease both',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* رنگ سلکت متن؛ طلایی هماهنگ با سایت */
+    /* سلکت متن: متن‌های سفید آبی، متن‌های طلایی طلایی (با متن تیره) */
+    ::selection { background: rgba(88, 124, 235, .5); color: #fff; }
+    .text-gold::selection, .text-gold *::selection,
+    .row[aria-expanded="true"] .tagline::selection { background: #e5a41c; color: #040b1d; }
+    /* باز و بسته شدن نرم هر پروژه */
+    .panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease; }
+    .panel.open { grid-template-rows: 1fr; }
+    .panel > div { min-height: 0; overflow: hidden; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-night font-sans text-snow antialiased overflow-x-hidden">
+
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div class="absolute -right-[15vmax] -top-[15vmax] h-[55vmax] w-[55vmax] rounded-full bg-[radial-gradient(circle,rgba(56,100,220,.12),transparent_65%)]"></div>
+  </div>
+
+  <div class="relative mx-auto max-w-[96rem] px-6 pb-20 pt-8 md:px-[6vw] md:pt-10">
+
+    <a href="index.html" class="group inline-flex animate-rise items-center gap-3 text-base text-gold transition-opacity hover:opacity-80">
+      <svg class="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>
+      Home
+    </a>
+
+    <header class="mt-14 animate-rise [animation-delay:100ms] md:mt-20">
+      <span class="block h-px w-28 bg-snow/30 md:w-40"></span>
+      <h1 class="mt-10 font-serif text-5xl font-medium leading-none md:mt-12 md:text-7xl">Projects</h1>
+      <p class="mt-7 max-w-2xl text-[.95rem] leading-[1.9] text-mist md:text-[1.05rem]">
+        A collection of selected projects showcasing my skills in web development, Python programming, data analysis, and computer vision. Explore each project to discover the ideas, technologies, and solutions behind it.
+      </p>
+    </header>
+
+    <main id="list" class="mt-14 border-t border-snow/10 md:mt-20"></main>
+  </div>
+
+  <!-- بزرگ‌نمایی عکس -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-night/95 p-4 backdrop-blur-sm md:p-12" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button data-lb="close" class="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border border-snow/30 hover:border-gold hover:text-gold" aria-label="Close">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <button data-lb="-1" class="absolute left-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-snow/30 bg-night/70 hover:border-gold hover:text-gold md:left-6" aria-label="Previous">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+    </button>
+    <button data-lb="1" class="absolute right-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-snow/30 bg-night/70 hover:border-gold hover:text-gold md:right-6" aria-label="Next">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+    <img id="lb-img" alt="" class="max-h-full max-w-full animate-fade rounded-xl border border-snow/20 object-contain">
+  </div>
+
+  <script>
+    /* ============ اطلاعات پروژه‌ها ============
+       برای عکس واقعی، به جای null مسیر فایل را بگذارید، مثلاً 'img/ai-1.jpg'
+       عکس‌های null با طرح نمونه نمایش داده می‌شوند. */
+    const projects = [
+      {
+        title: 'Karbon Dashboard',
+        tagline: 'Store, accounting & customer management.',
+        eyebrow: 'Business Management / 2025', heading: 'Manage your entire store in one place.',
+        description: 'A comprehensive store management dashboard that simplifies accounting, customer management, sales tracking, and inventory control through an intuitive interface with clear financial reports and useful insights.',
+        tags: ['Python', 'FastAPI', 'Computer Vision', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'SQL'],
+        images: [null, null, null, null, null, null, null], link: '#',
+      },
+      {
+        title: 'Parsian WebSite',
+        tagline: 'A modern corporate website showcasing Parsian\'s services and products.',
+        eyebrow: 'Web Development / 2025', heading: 'A fast, modern website for a real business.',
+        description: 'A fully responsive corporate website that presents services and products with a clean layout, smooth animations and a mobile-first approach, built to load fast on any device.',
+        tags: ['HTML', 'CSS', 'Tailwind CSS', 'JavaScript'],
+        images: [null, null, null, null], link: '#',
+      },
+      {
+        title: 'James Webb Explorer',
+        tagline: 'An interactive website exploring the James Webb Space Telescope.',
+        eyebrow: 'Interactive Design / 2025', heading: 'A journey through the James Webb Space Telescope.',
+        description: 'An interactive experience that lets visitors explore the telescope, its mission and its discoveries through scroll-based storytelling, motion and detailed visuals.',
+        tags: ['HTML', 'CSS', 'JavaScript', 'Animation'],
+        images: [null, null, null], link: '#',
+      },
+      {
+        title: 'Floria Store',
+        tagline: 'A fresh and modern online shopping experience.',
+        eyebrow: 'UI / UX Design / 2026', heading: 'Shopping that feels as good as it looks.',
+        description: 'An online store concept focused on a calm, elegant interface, easy product browsing and a smooth checkout flow across desktop and mobile.',
+        tags: ['UI / UX', 'HTML', 'Tailwind CSS', 'JavaScript'],
+        images: [null, null, null], link: '#',
+      },
+    ];
+    /* عکس نمونه؛ بعداً با عکس واقعی جایگزین می‌شود */
+    const placeholder = (title, n, hue) => 'data:image/svg+xml,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hue},45%,22%)"/><stop offset="1" stop-color="hsl(${hue + 40},55%,9%)"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#g)"/><rect x="100" y="100" width="1400" height="90" rx="20" fill="#fff" fill-opacity=".08"/><rect x="100" y="240" width="440" height="300" rx="20" fill="#fff" fill-opacity=".07"/><rect x="580" y="240" width="440" height="300" rx="20" fill="#fff" fill-opacity=".07"/><rect x="1060" y="240" width="440" height="300" rx="20" fill="#fff" fill-opacity=".07"/><rect x="100" y="580" width="1400" height="320" rx="20" fill="#fff" fill-opacity=".05"/><text x="800" y="780" text-anchor="middle" font-family="sans-serif" font-size="46" fill="#eef0fa" fill-opacity=".8">${title} · Screenshot ${n + 1}</text></svg>`
+    );
+
+    const chevron = '<svg class="h-6 w-6 shrink-0 text-body transition-transform duration-300 group-aria-expanded:rotate-180 group-aria-expanded:text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    const arrow = '<svg class="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
+    const ctl = 'grid h-9 w-9 place-items-center rounded-full border border-snow/25 text-body transition hover:border-gold hover:text-gold';
+
+    const list = document.getElementById('list');
+    
+    const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img');
+    let current = null;
+
+    projects.forEach((p, i) => {
+      p.imgs = p.images.map((src, n) => src || placeholder(p.title, n, 215 + i * 35));
+      p.i = 0;
+      const el = document.createElement('article');
+      el.className = 'project scroll-mt-4 animate-rise border-b border-snow/10';
+      el.style.animationDelay = `${250 + i * 110}ms`;
+      el.innerHTML = `
+        <button type="button" class="row group flex w-full flex-col gap-2 py-7 text-left md:flex-row md:items-center md:justify-between md:gap-10 md:py-8" aria-expanded="false" aria-controls="panel-${i}">
+          <span class="font-serif text-[1.9rem] leading-[1.1] transition-all duration-300 group-hover:translate-x-2 group-hover:text-white md:text-[2.6rem]">${p.title}</span>
+          <span class="flex items-center justify-between gap-5 md:justify-end">
+            <span class="tagline text-[.85rem] text-mist transition-colors duration-300 group-hover:text-body group-aria-expanded:text-gold md:text-[.95rem]">${p.tagline}</span>${chevron}
+          </span>
+        </button>
+
+        <div class="panel" id="panel-${i}" inert>
+          <div>
+            <div class="grid gap-8 pb-12 pt-2 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+              <div>
+                <div class="viewport relative overflow-hidden rounded-2xl border border-snow/25 bg-black/30" style="touch-action: pan-y">
+                  <div class="track flex transition-transform duration-500 ease-out">
+                    ${p.imgs.map((src, n) => `<img src="${src}" alt="${p.title} screenshot ${n + 1}" draggable="false" class="aspect-[16/10] w-full shrink-0 cursor-zoom-in object-cover">`).join('')}
+                  </div>
+                </div>
+                <button type="button" data-enlarge class="group/hint mt-5 flex items-center gap-2 text-xs text-mist transition-colors duration-300 hover:text-gold focus-visible:text-gold focus-visible:outline-none md:text-sm">
+                  – Click on the image to enlarge it
+                  <svg class="h-4 w-4 transition-transform duration-300 group-hover/hint:scale-125" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                </button>
+                <div class="mt-5 flex items-center justify-center gap-4">
+                  <button type="button" data-dir="-1" class="${ctl}" aria-label="Previous image"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+                  <div class="flex items-center gap-3">
+                    ${p.imgs.map((_, n) => `<button type="button" data-dot="${n}" aria-label="Image ${n + 1}" class="dot h-2 rounded-full bg-snow/25 transition-all duration-300 hover:bg-snow/60"></button>`).join('')}
+                  </div>
+                  <button type="button" data-dir="1" class="${ctl}" aria-label="Next image"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+                </div>
+              </div>
+
+              <div class="lg:pt-2">
+                <p class="text-xs font-medium uppercase tracking-[.25em] text-gold">${p.eyebrow}</p>
+                <h2 class="mt-3 text-2xl font-semibold leading-tight tracking-tight md:text-[2.3rem]">${p.heading}</h2>
+                <p class="mt-4 text-[.9rem] leading-relaxed text-mist md:text-base">${p.description}</p>
+                <ul class="mt-7 flex flex-wrap gap-3">
+                  ${p.tags.map(t => `<li tabindex="0" class="cursor-default select-none rounded-full border border-snow/25 px-4 py-1.5 text-[.8rem] text-body transition duration-300 ease-out hover:-translate-y-1 hover:scale-105 hover:border-gold hover:bg-gold/10 hover:text-gold hover:shadow-[0_8px_20px_-8px_rgba(229,164,28,.5)] focus-visible:-translate-y-1 focus-visible:border-gold focus-visible:text-gold focus-visible:outline-none">${t}</li>`).join('')}
+                </ul>
+                ${p.link && p.link !== '#' ? `<a href="${p.link}" target="_blank" rel="noopener" class="mt-7 inline-flex items-center gap-2 text-gold hover:underline">Visit project ↗</a>` : ''}
+              </div>
+            </div>
+          </div>
+        </div>`;
+      list.appendChild(el);
+      p.el = el;
+      show(p, 0);
+
+      /* باز و بسته کردن */
+      el.querySelector('.row').addEventListener('click', () => {
+        const open = el.querySelector('.row').getAttribute('aria-expanded') === 'true';
+        projects.forEach(q => toggle(q.el, false));
+        toggle(el, !open);
+        if (!open) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 520);
+      });
+
+      /* اسلایدر */
+      el.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => show(p, p.i + +b.dataset.dir)));
+      el.querySelectorAll('[data-dot]').forEach(b => b.addEventListener('click', () => show(p, +b.dataset.dot)));
+
+      const vp = el.querySelector('.viewport');
+      let x0 = 0, moved = false;
+      vp.addEventListener('pointerdown', e => { x0 = e.clientX; moved = false; });
+      vp.addEventListener('pointerup', e => {
+        const dx = e.clientX - x0;
+        if (Math.abs(dx) > 40) { moved = true; show(p, p.i + (dx < 0 ? 1 : -1)); }
+      });
+      vp.addEventListener('click', () => { if (!moved) openLightbox(p); });
+      el.querySelector('[data-enlarge]').addEventListener('click', () => openLightbox(p));
+    });
+
+    function toggle(el, open) {
+      el.querySelector('.row').setAttribute('aria-expanded', open);
+      el.querySelector('.panel').classList.toggle('open', open);
+      el.querySelector('.panel').inert = !open;
+    }
+
+    function show(p, n) {
+      const len = p.imgs.length;
+      p.i = (n + len) % len;
+      p.el.querySelector('.track').style.transform = `translateX(-${p.i * 100}%)`;
+      p.el.querySelectorAll('.dot').forEach((d, k) => {
+        d.style.width = k === p.i ? '1.75rem' : '.5rem';
+        d.style.backgroundColor = k === p.i ? '#e5a41c' : '';
+      });
+      if (current === p && !lb.classList.contains('hidden')) lbImg.src = p.imgs[p.i];
+    }
+
+    /* بزرگ‌نمایی */
+    function openLightbox(p) { current = p; lbImg.src = p.imgs[p.i]; lb.classList.remove('hidden'); lb.classList.add('flex'); document.body.style.overflow = 'hidden'; }
+    function closeLightbox() { lb.classList.add('hidden'); lb.classList.remove('flex'); document.body.style.overflow = ''; }
+    lb.addEventListener('click', e => {
+      const t = e.target.closest('[data-lb]');
+      if (t && t.dataset.lb !== 'close') show(current, current.i + +t.dataset.lb);
+      else if (t || !e.target.closest('#lb-img')) closeLightbox();
+    });
+    document.addEventListener('keydown', e => {
+      if (lb.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') show(current, current.i + 1);
+      if (e.key === 'ArrowLeft') show(current, current.i - 1);
+    });
+  </script>
+</body>
+</html>
