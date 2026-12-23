@@ -4,18 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Matin Esmaeilzadeh</title>
+  <link rel="icon" href="../image/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], serif: ['"Cormorant Garamond"', 'Georgia', 'serif'] },
-          colors: { night: '#040b1d', gold: '#e5a41c', snow: '#eef0fa', mist: '#a9b4cc', body: '#c9d0e0' },
+          colors: { night: 'rgb(var(--night) / <alpha-value>)', gold: 'rgb(var(--gold) / <alpha-value>)', snow: 'rgb(var(--snow) / <alpha-value>)', mist: 'rgb(var(--mist) / <alpha-value>)', body: 'rgb(var(--body) / <alpha-value>)' },
           keyframes: {
             rise: { from: { opacity: 0, transform: 'translateY(1.25rem)' }, to: { opacity: 1, transform: 'none' } },
             fade: { from: { opacity: 0 }, to: { opacity: 1 } },
@@ -30,12 +32,26 @@
   </script>
 
   <style>
-    /* رنگ سلکت متن؛ طلایی هماهنگ با سایت */
-    /* سلکت متن: متن‌های سفید آبی، متن‌های طلایی طلایی (با متن تیره) */
-    ::selection { background: rgba(88, 124, 235, .5); color: #fff; }
+    :root { color-scheme: dark; --night: 4 11 29; --gold: 229 164 28; --gold-hi: 255 227 160; --snow: 238 240 250; --mist: 169 180 204; --body: 201 208 224; --tip: 20 31 58; --glow: 1; }
+    :root[data-theme="light"] { color-scheme: light; --night: 235 233 228; --gold: 176 110 8; --gold-hi: 224 160 36; --snow: 20 20 20; --mist: 104 104 100; --body: 64 64 62; --tip: 250 249 246; --glow: .35; }
+    body { transition: background-color .35s, color .35s; }
+    
+    .icon-mono { filter: brightness(0) invert(.92); }
+    :root[data-theme="light"] .icon-mono { filter: brightness(0) opacity(.85); }
+    
+    .dock { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9999px; border: 1px solid rgb(var(--snow) / .22); background: rgb(var(--night) / .72); backdrop-filter: blur(6px); transition: transform .25s, border-color .25s; }
+    .dock img, .dock svg { width: 17px; height: 17px; }
+    .dock svg { color: rgb(var(--snow) / .92); }
+    .dock:hover, .dock:focus-visible { transform: translateY(-4px); border-color: rgb(var(--gold)); outline: none; }
+    @media (min-width: 768px) { .dock { width: 44px; height: 44px; } .dock img, .dock svg { width: 20px; height: 20px; } }
+    
+    ::selection { background: rgba(88, 124, 235, .4); color: rgb(var(--snow)); }
     .text-gold::selection, .text-gold *::selection,
-    .row[aria-expanded="true"] .tagline::selection { background: #e5a41c; color: #040b1d; }
-    /* باز و بسته شدن نرم هر پروژه */
+    .row[aria-expanded="true"] .tagline::selection { background: rgb(var(--gold)); color: rgb(var(--night)); }
+    
+    .site-header { background: transparent; border-bottom: 1px solid transparent; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); transition: background-color .35s, border-color .35s, backdrop-filter .35s, -webkit-backdrop-filter .35s; }
+    .site-header.scrolled { background: rgb(var(--night) / .55); border-bottom-color: rgb(var(--snow) / .14); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
+    
     .panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease; }
     .panel.open { grid-template-rows: 1fr; }
     .panel > div { min-height: 0; overflow: hidden; }
@@ -47,29 +63,45 @@
 
 <body class="bg-night font-sans text-snow antialiased overflow-x-hidden">
 
-  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden" style="opacity: var(--glow)">
     <div class="absolute -right-[15vmax] -top-[15vmax] h-[55vmax] w-[55vmax] rounded-full bg-[radial-gradient(circle,rgba(56,100,220,.12),transparent_65%)]"></div>
   </div>
 
-  <div class="relative mx-auto max-w-[96rem] px-6 pb-20 pt-8 md:px-[6vw] md:pt-10">
+  <header class="site-header fixed inset-x-0 top-0 z-40">
+    <div class="mx-auto flex max-w-[1536px] items-center justify-end px-[24px] pb-[16px] pt-[24px] md:px-[6vw] md:pt-[32px]">
+      <nav class="flex items-center gap-[24px] text-[14px] md:gap-[32px]">
+        <a href="./projects.html" aria-current="page" class="border-b border-snow pb-[2px] text-snow">Projects</a>
+        <a href="../index.html" class="text-mist transition-colors hover:text-snow">Home</a>
+        <button id="theme-toggle" type="button" class="text-mist transition hover:rotate-180 hover:text-snow" aria-label="Toggle dark / light theme">
+          <svg class="h-[20px] w-[20px]" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
 
-    <a href="index.html" class="group inline-flex animate-rise items-center gap-3 text-base text-gold transition-opacity hover:opacity-80">
-      <svg class="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>
-      Home
-    </a>
+  <div class="relative mx-auto max-w-[1536px] px-[24px] pb-8 pt-[48px] text-center md:px-[6vw] md:pt-[56px]">
 
-    <header class="mt-14 animate-rise [animation-delay:100ms] md:mt-20">
-      <span class="block h-px w-28 bg-snow/30 md:w-40"></span>
-      <h1 class="mt-10 font-serif text-5xl font-medium leading-none md:mt-12 md:text-7xl">Projects</h1>
-      <p class="mt-7 max-w-2xl text-[.95rem] leading-[1.9] text-mist md:text-[1.05rem]">
+
+    <header class="mt-16 animate-rise [animation-delay:100ms] md:mt-24">
+      <h1 class="font-serif text-5xl font-medium leading-none md:text-7xl">Projects</h1>
+      <p class="mx-auto mt-7 max-w-2xl text-[.95rem] leading-[1.9] text-mist md:text-[1.05rem]">
         A collection of selected projects showcasing my skills in web development, Python programming, data analysis, and computer vision. Explore each project to discover the ideas, technologies, and solutions behind it.
       </p>
     </header>
 
-    <main id="list" class="mt-14 border-t border-snow/10 md:mt-20"></main>
+    <main id="list" class="mt-14 md:mt-20"></main>
+
+    
+    <nav aria-label="Social links" class="mt-20 flex items-center justify-end gap-2 md:gap-3">
+      <a class="dock" href="https://github.com/matinesmaeilzadeh" target="_blank" rel="noopener" aria-label="GitHub"><img class="icon-mono" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/github.svg"></a>
+      <a class="dock" href="https://www.linkedin.com/in/matin-esmaeilzadeh-5639043b1" target="_blank" rel="noopener" aria-label="LinkedIn"><img class="icon-mono" alt="" src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/linkedin/linkedin-plain.svg"></a>
+      <a class="dock" href="mailto:mmatinesmaeilzadeh2006@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      <a class="dock" href="https://t.me/Mmatin2006" target="_blank" rel="noopener" aria-label="Telegram"><img class="icon-mono" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/telegram.svg"></a>
+      <a class="dock" href="https://x.com/matin4071" target="_blank" rel="noopener" aria-label="X (Twitter)"><img class="icon-mono" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/x.svg"></a>
+    </nav>
   </div>
 
-  <!-- بزرگ‌نمایی عکس -->
+  
   <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-night/95 p-4 backdrop-blur-sm md:p-12" role="dialog" aria-modal="true" aria-label="Image preview">
     <button data-lb="close" class="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border border-snow/30 hover:border-gold hover:text-gold" aria-label="Close">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -84,9 +116,20 @@
   </div>
 
   <script>
-    /* ============ اطلاعات پروژه‌ها ============
-       برای عکس واقعی، به جای null مسیر فایل را بگذارید، مثلاً 'img/ai-1.jpg'
-       عکس‌های null با طرح نمونه نمایش داده می‌شوند. */
+    (() => {
+      const bar = document.querySelector('.site-header');
+      const update = () => bar.classList.toggle('scrolled', window.scrollY > 8);
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+    })();
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+
     const projects = [
       {
         title: 'Karbon Dashboard',
@@ -121,7 +164,6 @@
         images: [null, null, null], link: '#',
       },
     ];
-    /* عکس نمونه؛ بعداً با عکس واقعی جایگزین می‌شود */
     const placeholder = (title, n, hue) => 'data:image/svg+xml,' + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hue},45%,22%)"/><stop offset="1" stop-color="hsl(${hue + 40},55%,9%)"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#g)"/><rect x="100" y="100" width="1400" height="90" rx="20" fill="#fff" fill-opacity=".08"/><rect x="100" y="240" width="440" height="300" rx="20" fill="#fff" fill-opacity=".07"/><rect x="580" y="240" width="440" height="300" rx="20" fill="#fff" fill-opacity=".07"/><rect x="1060" y="240" width="440" height="300" rx="20" fill="#fff" fill-opacity=".07"/><rect x="100" y="580" width="1400" height="320" rx="20" fill="#fff" fill-opacity=".05"/><text x="800" y="780" text-anchor="middle" font-family="sans-serif" font-size="46" fill="#eef0fa" fill-opacity=".8">${title} · Screenshot ${n + 1}</text></svg>`
     );
@@ -131,6 +173,8 @@
     const ctl = 'grid h-9 w-9 place-items-center rounded-full border border-snow/25 text-body transition hover:border-gold hover:text-gold';
 
     const list = document.getElementById('list');
+    const divider = () => Object.assign(document.createElement('div'), { className: 'mx-auto h-px max-w-2xl bg-snow/15' });
+    list.appendChild(divider());
     
     const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img');
     let current = null;
@@ -139,14 +183,13 @@
       p.imgs = p.images.map((src, n) => src || placeholder(p.title, n, 215 + i * 35));
       p.i = 0;
       const el = document.createElement('article');
-      el.className = 'project scroll-mt-4 animate-rise border-b border-snow/10';
+      el.className = 'project scroll-mt-[88px] animate-rise';
       el.style.animationDelay = `${250 + i * 110}ms`;
       el.innerHTML = `
-        <button type="button" class="row group flex w-full flex-col gap-2 py-7 text-left md:flex-row md:items-center md:justify-between md:gap-10 md:py-8" aria-expanded="false" aria-controls="panel-${i}">
-          <span class="font-serif text-[1.9rem] leading-[1.1] transition-all duration-300 group-hover:translate-x-2 group-hover:text-white md:text-[2.6rem]">${p.title}</span>
-          <span class="flex items-center justify-between gap-5 md:justify-end">
-            <span class="tagline text-[.85rem] text-mist transition-colors duration-300 group-hover:text-body group-aria-expanded:text-gold md:text-[.95rem]">${p.tagline}</span>${chevron}
-          </span>
+        <button type="button" class="row group relative mx-auto flex w-full max-w-2xl flex-col items-center gap-2 py-8 pl-9 pr-9 text-center md:gap-3 md:py-10 md:pl-14 md:pr-14" aria-expanded="false" aria-controls="panel-${i}">
+          <span class="font-serif text-[1.9rem] leading-[1.1] transition-transform duration-300 group-hover:scale-[1.03] group-hover:text-snow md:text-[2.6rem]">${p.title}</span>
+          <span class="tagline text-[.85rem] text-mist transition-colors duration-300 group-hover:text-body group-aria-expanded:text-gold md:text-[.95rem]">${p.tagline}</span>
+          <span class="absolute right-0 top-1/2 -translate-y-1/2">${chevron}</span>
         </button>
 
         <div class="panel" id="panel-${i}" inert>
@@ -158,7 +201,7 @@
                     ${p.imgs.map((src, n) => `<img src="${src}" alt="${p.title} screenshot ${n + 1}" draggable="false" class="aspect-[16/10] w-full shrink-0 cursor-zoom-in object-cover">`).join('')}
                   </div>
                 </div>
-                <button type="button" data-enlarge class="group/hint mt-5 flex items-center gap-2 text-xs text-mist transition-colors duration-300 hover:text-gold focus-visible:text-gold focus-visible:outline-none md:text-sm">
+                <button type="button" data-enlarge class="group/hint mt-5 flex w-full items-center justify-center gap-2 text-xs text-mist transition-colors duration-300 hover:text-gold focus-visible:text-gold focus-visible:outline-none md:text-sm">
                   – Click on the image to enlarge it
                   <svg class="h-4 w-4 transition-transform duration-300 group-hover/hint:scale-125" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                 </button>
@@ -171,11 +214,11 @@
                 </div>
               </div>
 
-              <div class="lg:pt-2">
+              <div class="lg:self-center">
                 <p class="text-xs font-medium uppercase tracking-[.25em] text-gold">${p.eyebrow}</p>
                 <h2 class="mt-3 text-2xl font-semibold leading-tight tracking-tight md:text-[2.3rem]">${p.heading}</h2>
                 <p class="mt-4 text-[.9rem] leading-relaxed text-mist md:text-base">${p.description}</p>
-                <ul class="mt-7 flex flex-wrap gap-3">
+                <ul class="mt-7 flex flex-wrap justify-center gap-3">
                   ${p.tags.map(t => `<li tabindex="0" class="cursor-default select-none rounded-full border border-snow/25 px-4 py-1.5 text-[.8rem] text-body transition duration-300 ease-out hover:-translate-y-1 hover:scale-105 hover:border-gold hover:bg-gold/10 hover:text-gold hover:shadow-[0_8px_20px_-8px_rgba(229,164,28,.5)] focus-visible:-translate-y-1 focus-visible:border-gold focus-visible:text-gold focus-visible:outline-none">${t}</li>`).join('')}
                 </ul>
                 ${p.link && p.link !== '#' ? `<a href="${p.link}" target="_blank" rel="noopener" class="mt-7 inline-flex items-center gap-2 text-gold hover:underline">Visit project ↗</a>` : ''}
@@ -184,10 +227,10 @@
           </div>
         </div>`;
       list.appendChild(el);
+      list.appendChild(divider());
       p.el = el;
       show(p, 0);
 
-      /* باز و بسته کردن */
       el.querySelector('.row').addEventListener('click', () => {
         const open = el.querySelector('.row').getAttribute('aria-expanded') === 'true';
         projects.forEach(q => toggle(q.el, false));
@@ -195,7 +238,6 @@
         if (!open) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 520);
       });
 
-      /* اسلایدر */
       el.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => show(p, p.i + +b.dataset.dir)));
       el.querySelectorAll('[data-dot]').forEach(b => b.addEventListener('click', () => show(p, +b.dataset.dot)));
 
@@ -222,12 +264,11 @@
       p.el.querySelector('.track').style.transform = `translateX(-${p.i * 100}%)`;
       p.el.querySelectorAll('.dot').forEach((d, k) => {
         d.style.width = k === p.i ? '1.75rem' : '.5rem';
-        d.style.backgroundColor = k === p.i ? '#e5a41c' : '';
+        d.style.backgroundColor = k === p.i ? 'rgb(var(--gold))' : '';
       });
       if (current === p && !lb.classList.contains('hidden')) lbImg.src = p.imgs[p.i];
     }
 
-    /* بزرگ‌نمایی */
     function openLightbox(p) { current = p; lbImg.src = p.imgs[p.i]; lb.classList.remove('hidden'); lb.classList.add('flex'); document.body.style.overflow = 'hidden'; }
     function closeLightbox() { lb.classList.add('hidden'); lb.classList.remove('flex'); document.body.style.overflow = ''; }
     lb.addEventListener('click', e => {
