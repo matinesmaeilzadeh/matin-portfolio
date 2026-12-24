@@ -124,7 +124,9 @@
     <button data-lb="1" class="absolute right-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-snow/30 bg-night/70 hover:border-gold hover:text-gold md:right-6" aria-label="Next">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
     </button>
-    <img id="lb-img" alt="" class="max-h-full max-w-full animate-fade rounded-xl border border-snow/20 object-contain">
+    <div id="lb-scroll" class="max-h-full w-full max-w-5xl overflow-y-auto rounded-xl border border-snow/20">
+      <img id="lb-img" alt="" class="block h-auto w-full animate-fade">
+    </div>
   </div>
 
   <script>
@@ -144,39 +146,30 @@
 
     const projects = [
       {
-        title: 'Karbon Dashboard',
-        tagline: 'Store, accounting & customer management.',
-        eyebrow: 'Business Management / 2025', heading: 'Manage your entire store in one place.',
-        description: 'A comprehensive store management dashboard that simplifies accounting, customer management, sales tracking, and inventory control through an intuitive interface with clear financial reports and useful insights.',
-        tags: ['Python', 'FastAPI', 'Computer Vision', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'SQL'],
-        images: [null, null, null, null, null, null, null], link: '#',
-      },
-      {
-        title: 'Parsian WebSite',
-        tagline: 'A modern corporate website showcasing Parsian\'s services and products.',
-        eyebrow: 'Web Development / 2025', heading: 'A fast, modern website for a real business.',
-        description: 'A fully responsive corporate website that presents services and products with a clean layout, smooth animations and a mobile-first approach, built to load fast on any device.',
-        tags: ['HTML', 'CSS', 'Tailwind CSS', 'JavaScript'],
-        images: [null, null, null, null], link: '#',
-      },
-      {
-        title: 'James Webb Explorer',
-        tagline: 'An interactive website exploring the James Webb Space Telescope.',
-        eyebrow: 'Interactive Design / 2025', heading: 'A journey through the James Webb Space Telescope.',
-        description: 'An interactive experience that lets visitors explore the telescope, its mission and its discoveries through scroll-based storytelling, motion and detailed visuals.',
-        tags: ['HTML', 'CSS', 'JavaScript', 'Animation'],
-        images: [null, null, null], link: '#',
-      },
-      {
         title: 'Floria Store',
-        tagline: 'A fresh and modern online shopping experience.',
-        eyebrow: 'UI / UX Design / 2026', heading: 'Shopping that feels as good as it looks.',
-        description: 'An online store concept focused on a calm, elegant interface, easy product browsing and a smooth checkout flow across desktop and mobile.',
-        tags: ['UI / UX', 'HTML', 'Tailwind CSS', 'JavaScript'],
-        images: [null, null, null], link: '#',
+        tagline: 'A Persian online store for houseplants, cacti and succulents.',
+        eyebrow: 'E-Commerce / Multi-page Website', heading: 'A calm, green shopping experience for plant lovers.',
+        description: 'A multi-page, right-to-left e-commerce website for a plant store. It includes a landing page with category cards, limited-time discounts with a countdown, popular plants and featured products, a categorized catalog covering indoor, sun-loving, decorative and tabletop plants as well as cacti and succulents, an about page with the store story, stats and customer reviews, and care guides on repotting and watering.',
+        tags: ['HTML', 'CSS', 'JavaScript', 'RTL', 'Responsive'],
+        images: ['../image/projects/Floria-Store/Floria-Store-1.webp', '../image/projects/Floria-Store/Floria-Store-2.webp', '../image/projects/Floria-Store/Floria-Store-3.webp', '../image/projects/Floria-Store/Floria-Store-4.webp'], link: 'https://mhdy48.github.io/floria-store/',
       },
-    ];
-    const placeholder = (title, n, hue) => 'data:image/svg+xml,' + encodeURIComponent(
+      {
+        title: 'Space Station',
+        tagline: 'An informative website about the International Space Station.',
+        eyebrow: 'Informational Website / Landing Page', heading: 'A home for science beyond Earth.',
+        description: 'A clean one-page website dedicated to the International Space Station. It opens with a full-screen hero, then covers the history of the station and its role as humanity\'s outpost in space, key orbital facts such as altitude, speed, orbit duration, crew capacity, mass and length, and closes with an image gallery. A fixed top navigation links to the Home, About, Introduction and Gallery sections.',
+        tags: ['HTML', 'CSS', 'JavaScript', 'Responsive'],
+        images: ['../image/projects/Space-station/Space-station-1.webp', '../image/projects/Space-station/Space-station-2.webp', '../image/projects/Space-station/Space-station-3.webp', '../image/projects/Space-station/Space-station-4.webp', '../image/projects/Space-station/Space-station-5.webp'], link: 'https://matinesmaeilzadeh.github.io/Space-station-webpage/',
+      },
+      {
+        title: 'Supermarket',
+        tagline: 'A Persian online supermarket for fresh daily groceries.',
+        eyebrow: 'E-Commerce / Online Grocery', heading: 'Fresh groceries, one tap away.',
+        description: 'A responsive right-to-left online supermarket concept. The home page combines a hero slider for fresh products, a golden-discount section with a countdown timer and product carousel, promotional banners for household goods, bundled dairy and grocery packages, best sellers, and a full product grid with prices, discount badges and add-to-cart buttons. On mobile, a bottom navigation bar keeps the main sections within thumb reach.',
+        tags: ['HTML', 'CSS', 'JavaScript', 'RTL', 'Responsive'],
+        images: ['../image/projects/Supermarket/Supermarket-1.webp', '../image/projects/Supermarket/Supermarket-2.webp', '../image/projects/Supermarket/Supermarket-3.webp', '../image/projects/Supermarket/Supermarket-4.webp'], link: '#',
+      },
+    ];    const placeholder = (title, n, hue) => 'data:image/svg+xml,' + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hue},45%,22%)"/><stop offset="1" stop-color="hsl(${hue + 40},55%,9%)"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#g)"/><rect x="100" y="100" width="1400" height="90" rx="20" fill="#fff" fill-opacity=".08"/><rect x="100" y="240" width="440" height="300" rx="20" fill="#fff" fill-opacity=".07"/><rect x="580" y="240" width="440" height="300" rx="20" fill="#fff" fill-opacity=".07"/><rect x="1060" y="240" width="440" height="300" rx="20" fill="#fff" fill-opacity=".07"/><rect x="100" y="580" width="1400" height="320" rx="20" fill="#fff" fill-opacity=".05"/><text x="800" y="780" text-anchor="middle" font-family="sans-serif" font-size="46" fill="#eef0fa" fill-opacity=".8">${title} · Screenshot ${n + 1}</text></svg>`
     );
 
@@ -188,7 +181,7 @@
     const divider = () => Object.assign(document.createElement('div'), { className: 'mx-auto h-px max-w-2xl bg-snow/15' });
     list.appendChild(divider());
     
-    const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img');
+    const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbScroll = document.getElementById('lb-scroll');
     let current = null;
 
     projects.forEach((p, i) => {
@@ -210,7 +203,7 @@
               <div>
                 <div class="viewport relative overflow-hidden rounded-2xl border border-snow/25 bg-black/30" style="touch-action: pan-y">
                   <div class="track flex transition-transform duration-500 ease-out">
-                    ${p.imgs.map((src, n) => `<img src="${src}" alt="${p.title} screenshot ${n + 1}" draggable="false" class="aspect-[16/10] w-full shrink-0 cursor-zoom-in object-cover">`).join('')}
+                    ${p.imgs.map((src, n) => `<img src="${src}" alt="${p.title} screenshot ${n + 1}" draggable="false" class="aspect-[16/10] w-full shrink-0 cursor-zoom-in object-cover object-top">`).join('')}
                   </div>
                 </div>
                 <button type="button" data-enlarge class="group/hint mt-5 flex w-full items-center justify-center gap-2 text-xs text-mist transition-colors duration-300 hover:text-gold focus-visible:text-gold focus-visible:outline-none md:text-sm">
@@ -278,15 +271,16 @@
         d.style.width = k === p.i ? '1.75rem' : '.5rem';
         d.style.backgroundColor = k === p.i ? 'rgb(var(--gold))' : '';
       });
-      if (current === p && !lb.classList.contains('hidden')) lbImg.src = p.imgs[p.i];
+      if (current === p && !lb.classList.contains('hidden')) { lbImg.src = p.imgs[p.i]; lbScroll.scrollTop = 0; }
+      lbScroll.scrollTop = 0;
     }
 
-    function openLightbox(p) { current = p; lbImg.src = p.imgs[p.i]; lb.classList.remove('hidden'); lb.classList.add('flex'); document.body.style.overflow = 'hidden'; }
+    function openLightbox(p) { current = p; lbImg.src = p.imgs[p.i]; lb.classList.remove('hidden'); lb.classList.add('flex'); lbScroll.scrollTop = 0; document.body.style.overflow = 'hidden'; }
     function closeLightbox() { lb.classList.add('hidden'); lb.classList.remove('flex'); document.body.style.overflow = ''; }
     lb.addEventListener('click', e => {
       const t = e.target.closest('[data-lb]');
       if (t && t.dataset.lb !== 'close') show(current, current.i + +t.dataset.lb);
-      else if (t || !e.target.closest('#lb-img')) closeLightbox();
+      else if (t || !e.target.closest('#lb-scroll')) closeLightbox();
     });
     document.addEventListener('keydown', e => {
       if (lb.classList.contains('hidden')) return;
